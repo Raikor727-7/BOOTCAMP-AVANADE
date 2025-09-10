@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root123 # Senha do root
+      MYSQL_DATABASE: desafio # Banco que vai criar
+      MYSQL_USER: user # Usuário normal
+      MYSQL_PASSWORD: user123 # Senha do usuário normal
+    ports:
+      - "3307:3306" # Host:Container
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672" # Porta do broker
+      - "15672:15672" # Porta do painel web
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+
+volumes:
+  mysql_data:
